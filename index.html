@@ -15,8 +15,8 @@
 <dialog id="win"><div style="font-size:48px">🎉</div><p>T’ha tocat…</p><h2 id="result"></h2><button class="red" id="next">Torn següent →</button></dialog>
 <script>
 const $=id=>document.getElementById(id), wheel=$('wheel'), c=wheel.getContext('2d'), tau=Math.PI*2,ink='#331530',cream='#fff6df';
-let options=['Balla','Selfie de grup','Premi','Fes un brindis'],angle=0,busy=false;
-try{options=JSON.parse(localStorage.rauxa4)||options}catch{}
+let options=['Xerrup','Shantilari','FotoPeto','Ball Sexy'],angle=0,busy=false;
+try{options=JSON.parse(localStorage.rauxaFinal4)||options}catch{}
 function disc(x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()}
 function draw(){
 c.setTransform(1,0,0,1,600,600);disc(0,0,599,ink);disc(0,0,584,cream);disc(0,0,550,ink);
@@ -35,7 +35,7 @@ $('cancel').onclick=()=>$('settings').close()
 $('save').onclick=()=>{
 let a=$('items').value.split('\n').map(x=>x.trim()).filter(Boolean)
 if(a.length!==4)return alert('Escriu 4 opcions.')
-options=a;try{localStorage.rauxa4=JSON.stringify(a)}catch{alert('Els canvis es perdran quan tornis a carregar la pàgina.')}
+options=a;try{localStorage.rauxaFinal4=JSON.stringify(a)}catch{alert('Els canvis es perdran quan tornis a carregar la pàgina.')}
 angle=0;wheel.style.transform='';draw();$('settings').close()
 }
 $('next').onclick=()=>$('win').close()
@@ -50,3 +50,4 @@ $('result').style.fontSize=''
 while($('win').scrollHeight>$('win').clientHeight+1 && parseFloat(getComputedStyle($('result')).fontSize)>24)$('result').style.fontSize=(parseFloat(getComputedStyle($('result')).fontSize)-2)+'px';busy=$('spin').disabled=$('edit').disabled=false
 }
 </script></html>
+
